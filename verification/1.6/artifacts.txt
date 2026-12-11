@@ -1,0 +1,10 @@
+qinglian-little_1.6-arm64.apk
+  bytes   8246584   (limit 15000000)
+  sha256  9a0b382ef59babe2d41f091bc3a1c4485bce081e953e2461938dfed3f62e94ac
+  package io.ql.little  versionCode 7  versionName 1.6  arm64-v8a  minSdk 24  targetSdk 35
+qinglian-little_1.6-source.tgz
+  see SHA256SUMS.txt in the release
+signing certificate SHA-256
+  0a9a6adfe1f9d72ea7acb819dbfb84723c427b10ab3128f7fff8517388eec951
+build directory (ephemeral, shell user)
+  /data/local/tmp/f16/qinglian-little15/build-20261211-192907-8334
