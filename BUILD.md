@@ -35,6 +35,22 @@ sh tools/test-offline.sh /data/local/tmp/your-build/qinglian-little/build-TIMEST
 
 发行版证书 SHA-256：0a9a6adfe1f9d72ea7acb819dbfb84723c427b10ab3128f7fff8517388eec951。LittleApp 固定检查包名与证书；自建其它签名必须在自己的构建中调整 CERT，否则启动会被拒绝。此检查不意味着不可破解。
 
+## 源码完整性：仓库与源码包的区别
+
+本仓库（`guhaoxin123/qinglian-little`）不包含 `third_party/` 下四个超过 20 MB 的第三方完整源码包：
+
+- `third_party/protocol-module-sources.tar.gz`
+- `third_party/leaf-locked-dependency-sources.tar.gz.part01`
+- `third_party/leaf-locked-dependency-sources.tar.gz.part02`
+- `third_party/jna-5.18.1-source.tar.gz`
+
+它们合计约 232 MB，只用于核对第三方输入的完整来源，不参与编译（编译只用 `jna-classes.jar`、`snakeyaml-2.5.jar`、`leaf.h`、`mihomo-0455d0d-source.tar.gz` 与已构建的 `jniLibs`/`native` 产物）。两个获取方式：
+
+1. 发行版附件 `qinglian-little_1.6-source.tgz` 内含完整目录，是权威源码包；
+2. 旧共享仓库 `guhaoxin123/qinglian` 的 `little` 分支仍保留这四个文件（这是迁移前的历史，不再更新）。
+
+从本仓库直接构建时，请先按 `third_party/checksums.json` 核对这四个文件，缺失则 `tools/VerifyInputs.java` 会拒绝构建；补齐后再执行下面的命令。除此之外仓库内容与源码包逐文件一致。
+
 ## 测试边界
 
 OfflineTest：合成 URI/Base64/ql/Clash/Surfboard、中英界面映射、严格参数类型/别名、权限与资源边界。NativeConfigTest：JNA/Leaf/协议库加载，11 份 Leaf 配置语法解析（含受限检测入口）、8 份扩展协议构造器、2 份原生权限拒绝，以及不存在 runtime 的 readiness / shutdown ABI。
