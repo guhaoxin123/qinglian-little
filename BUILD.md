@@ -103,3 +103,7 @@ Update15Test 在 JVM / ART 各 121 项：Little 标签/资产/数值版本、预
 1.6 新增 48 项镜像与双仓库回归（Update16Test）；更新 125 项与缓存 77 项回归改为镜像语义后全部通过。原有每环境 538+110+98+19 项、11+8 份原生构造及 2 项严格拒绝、50 项 ART 状态回归均通过；日志见 verification/1.6/。没有安装/升级 APK、打开 UI、启动真实 VPN 或连接真实节点。
 
 UpdatePublicProbe 是需显式 --public-github-download 参数的独立公网传输工具，默认离线脚本仅编译、不运行。此次尝试中 ART 进程被系统结束（137），备用 JDK 缺少信任根（trustAnchors）；**公网端到端应用更新未验证成功**，没有降低 TLS 安全要求。发布资产的独立公开下载哈希核验不等于应用内更新/安装 UI 通过。
+
+## 许可
+
+轻连 Little 自身代码采用 MIT + No Capture License (MITNC-1.1)，全文见仓库根 LICENSE 与 app/src/main/assets/licenses/MITNC-1.1.txt。随附第三方组件（受限 Mihomo 为 GNU GPL v3，Leaf/JNA/SnakeYAML 为 Apache-2.0，等）沿用各自上游许可，清单见 app/src/main/assets/licenses/NOTICE.txt。

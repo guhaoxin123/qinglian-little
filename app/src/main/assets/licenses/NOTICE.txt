@@ -1,7 +1,7 @@
-轻连 Little 1.2 — bundled third-party components
+轻连 Little — bundled third-party components
 
-The combined Little 1.2 application is distributed under GNU GPL version 3 or later (COPYING / GPL-3.0.txt), without warranty. Component copyrights and compatible upstream licenses are retained. Earlier release assets are unchanged.
-Corresponding source, build scripts, dependency locks and module sources: https://github.com/guhaoxin123/qinglian/releases/tag/little-v1.2
+Qinglian Little's own code is licensed under the MIT + No Capture License (MITNC-1.1, full text in MITNC-1.1.txt and the repository LICENSE). The bundled third-party components keep their own upstream licenses; the notices below apply to them.
+Source code, build scripts, dependency locks and module sources: https://github.com/guhaoxin123/qinglian-little
 For modified self-builds, replace the documented signing-certificate constant with your own certificate hash and sign with your own key; no vendor authorization is required.
 
 Restricted Mihomo adapters, copyright MetaCubeX/Mihomo contributors, GNU GPL v3.

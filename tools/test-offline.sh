@@ -6,6 +6,13 @@ O=${1:?Pass build output directory}
 J=$TC/jvm/java-17-openjdk/bin
 export LD_LIBRARY_PATH=$TC/jvm/java-17-openjdk/lib:$TC/jvm/java-17-openjdk/lib/server:$TC/lib
 mkdir -p "$O/testclasses" "$O/testconfigs" "$O/testdex"
+# Little license guard
+grep -q "MIT + No Capture License (MITNC-1.1)" "$P/LICENSE"
+grep -q "SPDX-License-Identifier: LicenseRef-MITNC-1.1" "$P/LICENSE"
+grep -q "Copyright (c) 2026 guhaoxin123" "$P/LICENSE"
+grep -q "MIT + No Capture License (MITNC-1.1)" "$P/app/src/main/assets/licenses/MITNC-1.1.txt"
+! grep -q "The Shop" "$P/LICENSE"
+
 CP=$O/classes:$P/third_party/jna-classes.jar:$P/third_party/snakeyaml-2.5.jar
 "$J/javac" -encoding UTF-8 -source 8 -target 8 -cp "$CP:$TC/android.jar" -d "$O/testclasses" "$P/tools/testsrc/OfflineTest.java" "$P/tools/testsrc/NativeConfigTest.java" "$P/tools/testsrc/SubscriptionUpdateTest.java" "$P/tools/testsrc/AndroidStateTest.java" "$P/tools/testsrc/Feature14Test.java" "$P/tools/testsrc/DiagnosticNativeTest.java" "$P/tools/testsrc/Update15Test.java" "$P/tools/testsrc/Update16Test.java" "$P/tools/testsrc/UpdateCacheTest.java" "$P/tools/testsrc/UpdateProviderTest.java" "$P/tools/testsrc/UpdatePublicProbe.java"
 "$J/java" -cp "$O/testclasses:$CP" OfflineTest "$O/testconfigs"

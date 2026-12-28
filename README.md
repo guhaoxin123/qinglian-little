@@ -1,4 +1,4 @@
-# 轻连 Little 1.6
+# 轻连 Little 1.7
 
 面向小体积的独立精简版：**包名 `io.ql.little`，仅 arm64-v8a，最低 Android 7 / API 24、4 KiB 内存页设备**。应用内置 Leaf 和受限 Mihomo 协议核心，无需首次运行下载核心。APK 硬上限 15,000,000 字节。保留中文、英文及跟随系统的语言选项。
 
@@ -78,8 +78,12 @@ Clash 和 Surfboard **只导入节点**，不执行规则、代理组、provider
 
 ## 下载、源码与构建
 
-- [Little 1.5 预发布](https://github.com/guhaoxin123/qinglian/releases/tag/little-v1.5)
-- [little 分支](https://github.com/guhaoxin123/qinglian/tree/little)
-- [构建与依赖](BUILD.md)、[版本说明](RELEASE-1.5.md)、[许可及来源](third_party/README.md)
+- [Little 1.7 预发布](https://github.com/guhaoxin123/qinglian-little/releases/tag/little-v1.7)
+- [源码仓库 guhaoxin123/qinglian-little（little 分支）](https://github.com/guhaoxin123/qinglian-little/tree/little)
+- [构建与依赖](BUILD.md)、[版本说明](RELEASE-1.7.md)、[许可及来源](third_party/README.md)
+
+## 许可
+
+自身代码采用 [MIT + No Capture License (MITNC-1.1)](https://github.com/the-shop/mitnc/tree/v1.1)，全文见 [LICENSE](LICENSE)。随附的受限 Mihomo（GNU GPL v3）、Leaf、JNA、SnakeYAML 等第三方组件保留各自上游许可，见 `app/src/main/assets/licenses/`；第三方条款优先。
 
 Little 发布使用 little-v* 标签和 qinglian-little_* 资产名，标记 prerelease / make_latest=false，**不占用完整版 /releases/latest**。每次正式发布 Little 改动时，同步提交对应源码及 APK/源码压缩包；已发布版本不原地换包。
